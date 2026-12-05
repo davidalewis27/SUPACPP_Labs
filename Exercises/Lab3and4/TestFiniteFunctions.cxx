@@ -19,7 +19,7 @@ int main()
     FiniteFunction func(-10.0, 10.0, "invx");
     
     read_data_from_file(data_file, data);
-    write_data(data,std::cout);
+    // write_data(data,std::cout);
 
 
     func.plotFunction();          

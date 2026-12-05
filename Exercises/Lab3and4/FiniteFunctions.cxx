@@ -63,8 +63,25 @@ Integration by hand (output needed to normalise function when plotting)
 */ 
 double FiniteFunction::integrate(int Ndiv){ //private
   //ToDo write an integrator
-  return -99;  
+  // Simpsons Rule numerical integration 
+  if (Ndiv % 2 != 0) Ndiv++; // needs even number of divisions
+  double h = (m_RMax - m_RMin) / (double)Ndiv;
+  double sum = this->callFunction(m_RMin) + this->callFunction(m_RMax); // first term
+
+  for (int i = 1; i < Ndiv; i++){
+      double xi = m_RMin + i * h; 
+      double fx = this->callFunction(xi);  
+      if (i % 2 == 0) { // even
+        sum = sum + 2.0*fx;
+      }
+      else { // odd
+        sum = sum + 4.0*fx;
+      }
+  };
+
+  return h*sum/3.0;  
 }
+
 double FiniteFunction::integral(int Ndiv) { //public
   if (Ndiv <= 0){
     std::cout << "Invalid number of divisions for integral, setting Ndiv to 1000" <<std::endl;
