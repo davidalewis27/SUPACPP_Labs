@@ -18,6 +18,7 @@ int main()
     std::string data_file = "Outputs/data/MysteryData04041.txt";
     FiniteFunction func(-10.0, 10.0, "invx");
     NormalDistribution normal_func(-10.0, 10.0, "norm", 2, 1);
+    CauchyLorentzDistribution cl_func(-10.0, 10.0, "cl", 2, 1);
     
     read_data_from_file(data_file, data);
     // write_data(data,std::cout);
@@ -31,6 +32,10 @@ int main()
     normal_func.plotData(data, 50);      
     normal_func.printInfo();      
 
+
+    cl_func.plotFunction();          
+    cl_func.plotData(data, 50);      
+    cl_func.printInfo();    
 
     return 0;
 };

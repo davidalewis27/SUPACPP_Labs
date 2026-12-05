@@ -55,3 +55,20 @@ class NormalDistribution : public FiniteFunction {
         double m_sigma;
         double normal(double x);
 };
+
+
+// Class for a Cauchy-Lorentz
+class CauchyLorentzDistribution : public FiniteFunction {
+    public:
+        CauchyLorentzDistribution(); // empty constructor
+        CauchyLorentzDistribution(double range_min, double range_max, std::string outfile, double gamma, double x0);
+        ~CauchyLorentzDistribution(); //Destructor
+        double callFunction(double x) override;
+        void printInfo() override;  
+
+
+    private:
+        double m_gamma;
+        double m_x0;
+        double normal(double x);
+};

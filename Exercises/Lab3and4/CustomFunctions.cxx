@@ -70,3 +70,31 @@ void NormalDistribution::printInfo(){
 }
 // Destructor
 NormalDistribution::~NormalDistribution() = default;
+
+
+
+
+// CauchyLorentzDistribution
+// Define Class, inheriting from FiniteFunction
+CauchyLorentzDistribution::CauchyLorentzDistribution(double range_min, double range_max, std::string outfile, double x0, double gamma)
+  : FiniteFunction(range_min, range_max, outfile) {
+  m_gamma = gamma;
+  m_x0 = x0;
+}
+// actual function for the distribution
+double CauchyLorentzDistribution::normal(double x) {
+    double z = ( x - m_x0 ) / m_gamma; 
+    // M_PI, sqrt, and exp from cmath
+    return 1 / ( (M_PI * m_gamma) * (1 + std::pow(z,2) ) );
+}
+
+// override the calling
+double CauchyLorentzDistribution::callFunction(double x){ return this->normal(x); }
+// override printing information
+void CauchyLorentzDistribution::printInfo(){
+  FiniteFunction::printInfo();
+  // write mean and std of dist to temrinal
+  std::cout << "gamma: " << m_gamma << ", x0: " << m_x0 << std::endl;
+}
+// Destructor
+CauchyLorentzDistribution::~CauchyLorentzDistribution() = default;
