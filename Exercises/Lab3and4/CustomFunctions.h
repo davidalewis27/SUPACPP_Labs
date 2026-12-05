@@ -1,0 +1,40 @@
+// CustomFunctions.h
+// As part of the SUPACPP Course 2026
+// Assignment #2
+// Author: David Lewis
+// Date (last modified): 05/12/2026
+
+
+#pragma once
+#include <iostream>  // I/O
+#include <vector>    // Vectors
+#include <string>    // Strings
+#include <fstream>
+
+
+bool read_data_from_file(const std::string& data_file, std::vector<double>& data);
+
+
+// Taken from Assignment #1
+
+// Fallback: anything std::ostream knows how to print
+template <typename T>
+void print_item(std::ostream& out, const T& x) {
+    out << x;
+}
+
+// Overload for pairs, since std::ostream can't print a std::pair
+template <typename A, typename B>
+void print_item(std::ostream& out, const std::pair<A, B>& p) {
+    out << p.first << " " << p.second;
+}
+
+template <typename Container>
+void write_data(const Container& data, std::ostream& out, int N = -1) {
+    int count = 0;
+    for (const auto& item : data) {
+        if (N >= 0 && count++ >= N) break;
+        print_item(out, item);
+        out << "\n";
+    }
+}
