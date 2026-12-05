@@ -8,7 +8,9 @@
 #include <vector>    // Vectors
 #include <string>    // Strings
 #include <fstream>
+#include <cmath>
 #include "CustomFunctions.h"
+#include "FiniteFunctions.h"
 
 bool read_data_from_file(const std::string& file, std::vector<double>& data) 
                               {
@@ -42,3 +44,29 @@ bool read_data_from_file(const std::string& file, std::vector<double>& data)
 
     return true;
 }
+
+
+// NormalDistriubtion
+// Define Class, inheriting from FiniteFunction
+NormalDistribution::NormalDistribution(double range_min, double range_max, std::string outfile, double mu, double sigma)
+  : FiniteFunction(range_min, range_max, outfile) {
+  m_mu = mu;
+  m_sigma = sigma;
+}
+// actual function for the distribution
+double NormalDistribution::normal(double x) {
+    double z = ( x - m_mu ) / m_sigma; 
+    // M_PI, sqrt, and exp from cmath
+    return 1.0 / (m_sigma * std::sqrt(2.0 * M_PI)) * std::exp(-0.5 * z * z);
+
+}
+// override the calling
+double NormalDistribution::callFunction(double x){ return this->normal(x); }
+// override printing information
+void NormalDistribution::printInfo(){
+  FiniteFunction::printInfo();
+  // write mean and std of dist to temrinal
+  std::cout << "mu: " << m_mu << ", sigma: " << m_sigma << std::endl;
+}
+// Destructor
+NormalDistribution::~NormalDistribution() = default;

@@ -10,6 +10,7 @@
 #include <vector>    // Vectors
 #include <string>    // Strings
 #include <fstream>
+#include "FiniteFunctions.h"
 
 
 bool read_data_from_file(const std::string& data_file, std::vector<double>& data);
@@ -38,3 +39,19 @@ void write_data(const Container& data, std::ostream& out, int N = -1) {
         out << "\n";
     }
 }
+
+// Class for a normal distribution
+class NormalDistribution : public FiniteFunction {
+    public:
+        NormalDistribution(); // empty constructor
+        NormalDistribution(double range_min, double range_max, std::string outfile, double mu, double sigma);
+        ~NormalDistribution(); //Destructor
+        double callFunction(double x) override;
+        void printInfo() override;  
+
+
+    private:
+        double m_mu;
+        double m_sigma;
+        double normal(double x);
+};

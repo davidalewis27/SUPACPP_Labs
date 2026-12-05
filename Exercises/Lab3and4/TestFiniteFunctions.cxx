@@ -15,16 +15,21 @@
 int main()
 {
     std::vector<double> data;
-    std::string data_file = "Outputs/data/MysteryData02400.txt";
+    std::string data_file = "Outputs/data/MysteryData04041.txt";
     FiniteFunction func(-10.0, 10.0, "invx");
+    NormalDistribution normal_func(-10.0, 10.0, "norm", 2, 1);
     
     read_data_from_file(data_file, data);
     // write_data(data,std::cout);
 
-
     func.plotFunction();          
     func.plotData(data, 50);      
-    func.printInfo();            
+    func.printInfo();      
+    
+    
+    normal_func.plotFunction();          
+    normal_func.plotData(data, 50);      
+    normal_func.printInfo();      
 
 
     return 0;
