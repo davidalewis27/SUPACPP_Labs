@@ -70,5 +70,33 @@ class CauchyLorentzDistribution : public FiniteFunction {
     private:
         double m_gamma;
         double m_x0;
-        double normal(double x);
+        double cauchy_lorentz(double x);
+};
+
+
+
+
+// Class for a Crystal Ball
+class CrystalBallDistribution : public FiniteFunction {
+    public:
+        CrystalBallDistribution(); // empty constructor
+        CrystalBallDistribution(double range_min, double range_max, std::string outfile, 
+                                double xbar, double sigma, double n, double alpha);
+        ~CrystalBallDistribution(); //Destructor
+        double callFunction(double x) override;
+        void printInfo() override;  
+
+
+    private:
+        double m_xbar;
+        double m_sigma;
+        double m_n;
+        double m_alpha;
+        double m_alphasq;
+        double m_A;
+        double m_B;
+        double m_C;
+        double m_D;
+        double m_N;
+        double crystal_ball(double x);
 };

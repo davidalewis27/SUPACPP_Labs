@@ -17,8 +17,9 @@ int main()
     std::vector<double> data;
     std::string data_file = "Outputs/data/MysteryData04041.txt";
     FiniteFunction func(-10.0, 10.0, "invx");
-    NormalDistribution normal_func(-10.0, 10.0, "norm", 2, 1);
-    CauchyLorentzDistribution cl_func(-10.0, 10.0, "cl", 2, 1);
+    NormalDistribution normal_func(-10.0, 10.0, "normal", 2, 1);
+    CauchyLorentzDistribution cl_func(-10.0, 10.0, "cauchy-lorentz", 2, 1);
+    CrystalBallDistribution cb_func(-10.0, 10.0, "crystal-ball", 2, 1, 1.1, 1.1);
     
     read_data_from_file(data_file, data);
     // write_data(data,std::cout);
@@ -36,6 +37,10 @@ int main()
     cl_func.plotFunction();          
     cl_func.plotData(data, 50);      
     cl_func.printInfo();    
+
+    cb_func.plotFunction();          
+    cb_func.plotData(data, 50);      
+    cb_func.printInfo();    
 
     return 0;
 };
