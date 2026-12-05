@@ -48,7 +48,15 @@ bool read_data_from_file(const std::string& file, std::vector<double>& data)
     return true;
 }
 
+void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_bins) {
+  func.integral(n_div);
+  func.printInfo();
+  func.plotFunction();
+  func.plotData(data, n_bins);
+  std::cout << std::endl;
+}
 
+             
 // NormalDistriubtion
 // Define Class, inheriting from FiniteFunction
 NormalDistribution::NormalDistribution(double range_min, double range_max, std::string outfile, double mu, double sigma)
@@ -82,6 +90,10 @@ NormalDistribution::~NormalDistribution() = default;
 CauchyLorentzDistribution::CauchyLorentzDistribution(double range_min, double range_max, std::string outfile,
                                                      double x0, double gamma)
                                                     : FiniteFunction(range_min, range_max, outfile) {
+  
+  if (!(gamma > 0.0)) {
+        throw std::invalid_argument("CauchyLorentz: gamma must be > 0 (got " + std::to_string(gamma) + ")");
+    }
   m_gamma = gamma;
   m_x0 = x0;
 }

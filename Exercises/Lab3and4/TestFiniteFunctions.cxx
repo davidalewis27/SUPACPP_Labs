@@ -8,39 +8,38 @@
 #include <iostream>  // I/O
 #include <vector>    // Vectors
 #include <string>    // Strings
+#include <filesystem>
 
 #include "FiniteFunctions.h" // include FiniteFunctions
 #include "CustomFunctions.h" // include other helper functions
 
-int main()
+int main(int argc, char* argv[])
 {
+    // Read in datafile from terminal
+    // default to MysteryData04041.txt
+    std::string data_arg = (argc > 1) ? argv[1] : "MysteryData04041";
+    std::string data_name = std::filesystem::path(data_arg).stem().string();
+    std::string data_file = "Outputs/data/" + data_name + ".txt";
+
     std::vector<double> data;
-    std::string data_file = "Outputs/data/MysteryData04041.txt";
-    FiniteFunction func(-10.0, 10.0, "invx");
-    NormalDistribution normal_func(-10.0, 10.0, "normal", 2, 1);
-    CauchyLorentzDistribution cl_func(-10.0, 10.0, "cauchy-lorentz", 2, 1);
-    CrystalBallDistribution cb_func(-10.0, 10.0, "crystal-ball", 2, 1, 1.1, 1.1);
+
+    const double RANGE_MIN = -10.0;
+    const double RANGE_MAX = 10.0;
+    const int NDIV = 10000;
+    const int NBINS = 50;
     
     read_data_from_file(data_file, data);
-    // write_data(data,std::cout);
 
-    func.plotFunction();          
-    func.plotData(data, 50);      
-    func.printInfo();      
-    
-    
-    normal_func.plotFunction();          
-    normal_func.plotData(data, 50);      
-    normal_func.printInfo();      
+    // Candidate distributions
+    FiniteFunction invx(-10.0, 10.0, "invx");
+    NormalDistribution normal(RANGE_MIN, RANGE_MAX, "normal", 2.0, 1.0);  // mu, sigma
+    CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, "cauchy-lorentz", 2.0, 1.0);  // x0, gamma
+    CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, "crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
 
-
-    cl_func.plotFunction();          
-    cl_func.plotData(data, 50);      
-    cl_func.printInfo();    
-
-    cb_func.plotFunction();          
-    cb_func.plotData(data, 50);      
-    cb_func.printInfo();    
+    analyse(invx, data, NDIV, NBINS);
+    analyse(normal, data, NDIV, NBINS);
+    analyse(cauchy, data, NDIV, NBINS);
+    analyse(crystal, data, NDIV, NBINS);
 
     return 0;
 };

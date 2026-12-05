@@ -16,29 +16,9 @@
 bool read_data_from_file(const std::string& data_file, std::vector<double>& data);
 
 
-// Taken from Assignment #1
+// Generic function to run the analysis with different functions
+void analyse(FiniteFunction& func, std::vector<double>& data, int n_div = 10000, int n_bins = 50);
 
-// Fallback: anything std::ostream knows how to print
-template <typename T>
-void print_item(std::ostream& out, const T& x) {
-    out << x;
-}
-
-// Overload for pairs, since std::ostream can't print a std::pair
-template <typename A, typename B>
-void print_item(std::ostream& out, const std::pair<A, B>& p) {
-    out << p.first << " " << p.second;
-}
-
-template <typename Container>
-void write_data(const Container& data, std::ostream& out, int N = -1) {
-    int count = 0;
-    for (const auto& item : data) {
-        if (N >= 0 && count++ >= N) break;
-        print_item(out, item);
-        out << "\n";
-    }
-}
 
 // Class for a normal distribution
 class NormalDistribution : public FiniteFunction {
@@ -73,9 +53,6 @@ class CauchyLorentzDistribution : public FiniteFunction {
         double cauchy_lorentz(double x);
 };
 
-
-
-
 // Class for a Crystal Ball
 class CrystalBallDistribution : public FiniteFunction {
     public:
@@ -100,3 +77,31 @@ class CrystalBallDistribution : public FiniteFunction {
         double m_N;
         double crystal_ball(double x);
 };
+
+
+// --------------------------------
+// Taken from Assignment #1
+// --------------------------------
+// Fallback: anything std::ostream knows how to print
+template <typename T>
+void print_item(std::ostream& out, const T& x) {
+    out << x;
+}
+
+// Overload for pairs, since std::ostream can't print a std::pair
+template <typename A, typename B>
+void print_item(std::ostream& out, const std::pair<A, B>& p) {
+    out << p.first << " " << p.second;
+}
+
+template <typename Container>
+void write_data(const Container& data, std::ostream& out, int N = -1) {
+    int count = 0;
+    for (const auto& item : data) {
+        if (N >= 0 && count++ >= N) break;
+        print_item(out, item);
+        out << "\n";
+    }
+}
+
+// --------------------------------
