@@ -79,8 +79,9 @@ NormalDistribution::~NormalDistribution() = default;
 
 // CauchyLorentzDistribution
 // Define Class, inheriting from FiniteFunction
-CauchyLorentzDistribution::CauchyLorentzDistribution(double range_min, double range_max, std::string outfile, double x0, double gamma)
-  : FiniteFunction(range_min, range_max, outfile) {
+CauchyLorentzDistribution::CauchyLorentzDistribution(double range_min, double range_max, std::string outfile,
+                                                     double x0, double gamma)
+                                                    : FiniteFunction(range_min, range_max, outfile) {
   m_gamma = gamma;
   m_x0 = x0;
 }
