@@ -182,3 +182,12 @@ void CrystalBallDistribution::printInfo(){
 }
 // Destructor
 CrystalBallDistribution::~CrystalBallDistribution() = default;
+
+
+std::string width_label(double w) {
+    std::ostringstream ss;
+    ss << w;
+    std::string s = ss.str();
+    std::replace(s.begin(), s.end(), '.', 'p');
+    return s;
+}

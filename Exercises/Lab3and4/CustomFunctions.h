@@ -105,3 +105,5 @@ void write_data(const Container& data, std::ostream& out, int N = -1) {
 }
 
 // --------------------------------
+
+std::string width_label(double w);

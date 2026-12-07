@@ -47,5 +47,26 @@ int main(int argc, char* argv[])
     // write_data(samples, std::cout, 10);   // prints the first 10 sampled points for checking
     // normal.plotData(samples, NBINS, false);
 
+    // Loop over normal dist widths
+    std::vector<double> widths = {0.05, 0.5, 1.0, 2.5, 10.0, 50.0};
+    std::cout << "width  acceptance  sample_mean  sample_std" << std::endl;
+    for (double w : widths) {
+        NormalDistribution norm(RANGE_MIN, RANGE_MAX, "normal-width-"+width_label(w) , 2.0, 1.0);
+        norm.integral(NDIV);
+        norm.plotFunction();
+        norm.plotData(data, NBINS);
+
+        std::vector<double> samples = norm.metropolis_sample(200, w);
+        norm.plotData(samples, NBINS, false);
+
+        double mean = 0, var = 0;
+        for (double s : samples) mean += s;
+        mean /= samples.size();
+        for (double s : samples) var += (s - mean) * (s - mean);
+        double sd = std::sqrt(var / samples.size());
+
+        std::cout << w << "  " << norm.acceptanceRate() << "  " << mean << "  " << sd << std::endl;
+    }
+
     return 0;
 };
