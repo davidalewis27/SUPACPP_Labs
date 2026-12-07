@@ -49,6 +49,7 @@ void FiniteFunction::setOutfile(std::string Outfile) {this->checkPath(Outfile);}
 */ 
 double FiniteFunction::rangeMin() {return m_RMin;};
 double FiniteFunction::rangeMax() {return m_RMax;};
+double FiniteFunction::acceptanceRate() { return m_acceptance; };
 
 /*
 ###################
@@ -116,16 +117,17 @@ std::vector<double> FiniteFunction::metropolis_sample(int N_sample, double sigma
     samples.reserve(N_sample);
     
     double xi = uniformPDF_x(mtEngine);
-
+    int n_accepted = 0;
     for (int i = 0; i < N_sample; i++) {
       double y = xi + normal_dist(mtEngine); // sample from normal centred on xi
       if (y >= m_RMin && y <= m_RMax) { // auto-reject y if outside defined finite range
         double A = std::min(this->callFunction(y)/this->callFunction(xi), 1.0); // compute A
         double T = uniformPDF_T(mtEngine);
-        if (T < A) {xi = y;}
+        if (T < A) {xi = y; n_accepted++;}
       }
       samples.push_back(xi);
     }
+    m_acceptance = static_cast<double>(n_accepted) / N_sample;
     return samples;
 }
 

@@ -18,12 +18,16 @@ public:
   void setRangeMax(double RMax);
   void setOutfile(std::string outfile);
   void plotFunction(); //Plot the function using scanFunction
+
   
   //Plot the supplied data points (either provided data or points sampled from function) as a histogram using NBins
   void plotData(std::vector<double> &points, int NBins, bool isdata=true); //NB! use isdata flag to pick between data and sampled distributions
   virtual void printInfo(); //Dump parameter info about the current function (Overridable)
   virtual double callFunction(double x); //Call the function with value x (Overridable)
+
+  // New methods for sampling
   std::vector<double> metropolis_sample(int N_sample, double sigma=1.0); // sampling algorithm, default standard deviation = 1.0
+  double acceptanceRate();
 
   //Protected members can be accessed by child classes but not users
 protected:
@@ -44,7 +48,7 @@ protected:
   std::vector< std::pair<double, double> > makeHist(std::vector<double> &points, int Nbins); //Helper function to turn data points into histogram with Nbins
   void checkPath(std::string outstring); //Helper function to ensure data and png paths are correct
   void generatePlot(Gnuplot &gp); 
-  
+  double m_acceptance = 0.0;
 private:
   double invxsquared(double x); //The default functional form
 };

@@ -57,9 +57,9 @@ void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_b
   std::cout << std::endl;
 
   std::vector<double> samples = func.metropolis_sample(data.size(), 1.0);
-  write_data(samples, std::cout, 10);      // print first 10
+  // write_data(samples, std::cout, 10);      // print first 10
   func.plotData(samples, n_bins, false);   // add sampled data to the plot
-  std::cout << std::endl;
+  std::cout << "Acceptance rate: " << func.acceptanceRate() << std::endl;
 }
 
              
