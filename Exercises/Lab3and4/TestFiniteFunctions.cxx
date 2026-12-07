@@ -3,11 +3,12 @@
 // Assignment #2
 // Author: David Lewis
 // Date (created): 05/12/2026
-// Date (last modified): 05/12/2026
+// Date (last modified): 07/12/2026
 
 #include <iostream>  // I/O
 #include <vector>    // Vectors
 #include <string>    // Strings
+#include <random>    // Random numbers
 #include <filesystem>
 
 #include "FiniteFunctions.h" // include FiniteFunctions
@@ -27,6 +28,7 @@ int main(int argc, char* argv[])
     const double RANGE_MAX = 10.0;
     const int NDIV = 10000;
     const int NBINS = 50;
+    const int NSAMPLE = 1000;
     
     read_data_from_file(data_file, data);
 
@@ -40,6 +42,10 @@ int main(int argc, char* argv[])
     analyse(normal, data, NDIV, NBINS);
     analyse(cauchy, data, NDIV, NBINS);
     analyse(crystal, data, NDIV, NBINS);
+
+    // std::vector<double> samples = normal.metropolis_sample(NSAMPLE, 1.0);
+    // write_data(samples, std::cout, 10);   // prints the first 10 sampled points for checking
+    // normal.plotData(samples, NBINS, false);
 
     return 0;
 };

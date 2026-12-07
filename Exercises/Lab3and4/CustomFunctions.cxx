@@ -9,6 +9,7 @@
 #include <string>     // std::to_string
 #include <fstream>
 #include <cmath>
+#include <random>
 #include <stdexcept>  // std::invalid_argument
 
 #include "CustomFunctions.h"
@@ -53,6 +54,11 @@ void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_b
   func.printInfo();
   func.plotFunction();
   func.plotData(data, n_bins);
+  std::cout << std::endl;
+
+  std::vector<double> samples = func.metropolis_sample(data.size(), 1.0);
+  write_data(samples, std::cout, 10);      // print first 10
+  func.plotData(samples, n_bins, false);   // add sampled data to the plot
   std::cout << std::endl;
 }
 
@@ -156,7 +162,6 @@ double CrystalBallDistribution::crystal_ball(double x) {
       return m_N * m_A * std::pow((m_B - z), -m_n);
     };
 }
-
 // override the calling
 double CrystalBallDistribution::callFunction(double x){ return this->crystal_ball(x); }
 // override printing information

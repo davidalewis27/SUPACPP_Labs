@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <random>
+#include <algorithm>
 #include "FiniteFunctions.h"
 #include <filesystem> //To check extensions in a nice way
 
@@ -94,6 +96,42 @@ double FiniteFunction::integral(int Ndiv) { //public
   }
   else return m_Integral; //Don't bother re-calculating integral if Ndiv is the same as the last call
 }
+
+
+
+/*
+#####################
+//Sampling Functions 
+#####################
+*/
+std::vector<double> FiniteFunction::metropolis_sample(int N_sample, double sigma) {
+    // Set up random number generation as in Lec #4
+    std::random_device rd; // non-deterministic as initialisation seed
+    std::mt19937 mtEngine{rd()}; // Mersenne Twister random number generator
+    std::uniform_real_distribution<double> uniformPDF_x(m_RMin,m_RMax);  // sample x within func range
+    std::uniform_real_distribution<double> uniformPDF_T(0,1);  // sample between 0 and 1
+    std::normal_distribution<double> normal_dist(0.0, sigma);  // normal dist. centred on 0
+
+    std::vector<double> samples;
+    samples.reserve(N_sample);
+    
+    double xi = uniformPDF_x(mtEngine);
+
+    for (int i = 0; i < N_sample; i++) {
+      double y = xi + normal_dist(mtEngine); // sample from normal centred on xi
+      if (y >= m_RMin && y <= m_RMax) { // auto-reject y if outside defined finite range
+        double A = std::min(this->callFunction(y)/this->callFunction(xi), 1.0); // compute A
+        double T = uniformPDF_T(mtEngine);
+        if (T < A) {xi = y;}
+      }
+      samples.push_back(xi);
+    }
+    return samples;
+}
+
+
+
+
 
 /*
 ###################
