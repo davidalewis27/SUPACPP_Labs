@@ -28,12 +28,13 @@ int main(int argc, char* argv[])
     const double RANGE_MAX = 10.0;
     const int NDIV = 10000;
     const int NBINS = 50;
-    const int NSAMPLE = 1000;
+    const int NSAMPLE = 2500;
+    const int NBURN = 250;
     
     read_data_from_file(data_file, data);
 
     // Candidate distributions
-    FiniteFunction invx(-10.0, 10.0, "invx");
+    FiniteFunction invx(RANGE_MIN, RANGE_MAX, "invx");
     NormalDistribution normal(RANGE_MIN, RANGE_MAX, "normal", 2.0, 1.0);  // mu, sigma
     CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, "cauchy-lorentz", 2.0, 1.0);  // x0, gamma
     CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, "crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
@@ -56,7 +57,7 @@ int main(int argc, char* argv[])
         norm.plotFunction();
         norm.plotData(data, NBINS);
 
-        std::vector<double> samples = norm.metropolis_sample(200, w);
+        std::vector<double> samples = norm.metropolis_sample(NSAMPLE, w, NBURN);
         norm.plotData(samples, NBINS, false);
 
         double mean = 0, var = 0;

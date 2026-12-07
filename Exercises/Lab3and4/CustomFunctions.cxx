@@ -2,7 +2,7 @@
 // As part of the SUPACPP Course 2026
 // Assignment #2
 // Author: David Lewis
-// Date (last modified): 05/12/2026
+// Date (last modified): 07/12/2026
 
 #include <iostream>  // I/O
 #include <vector>    // Vectors
@@ -49,14 +49,16 @@ bool read_data_from_file(const std::string& file, std::vector<double>& data)
     return true;
 }
 
-void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_bins) {
+void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_bins, int n_sample, int n_burn) {
   func.integral(n_div);
   func.printInfo();
   func.plotFunction();
   func.plotData(data, n_bins);
   std::cout << std::endl;
 
-  std::vector<double> samples = func.metropolis_sample(data.size(), 1.0);
+  std::cout << "Performing Metropolis sampling" << std::endl;
+  std::cout << "Burning " << n_burn << " steps then sampling " << n_sample <<  " steps" << std::endl;
+  std::vector<double> samples = func.metropolis_sample(n_sample, 1.0, n_burn);
   // write_data(samples, std::cout, 10);      // print first 10
   func.plotData(samples, n_bins, false);   // add sampled data to the plot
   std::cout << "Acceptance rate: " << func.acceptanceRate() << std::endl;

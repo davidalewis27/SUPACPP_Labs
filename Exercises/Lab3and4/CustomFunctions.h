@@ -17,7 +17,8 @@ bool read_data_from_file(const std::string& data_file, std::vector<double>& data
 
 
 // Generic function to run the analysis with different functions
-void analyse(FiniteFunction& func, std::vector<double>& data, int n_div = 10000, int n_bins = 50);
+void analyse(FiniteFunction& func, std::vector<double>& data, int n_div = 10000, int n_bins = 50, 
+            int n_sample = 1000, int n_burn = 100);
 
 
 // Class for a normal distribution

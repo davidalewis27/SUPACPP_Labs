@@ -26,7 +26,7 @@ public:
   virtual double callFunction(double x); //Call the function with value x (Overridable)
 
   // New methods for sampling
-  std::vector<double> metropolis_sample(int N_sample, double sigma=1.0); // sampling algorithm, default standard deviation = 1.0
+  std::vector<double> metropolis_sample(int N_sample, double sigma=1.0, int N_burn=100); // sampling algorithm, default standard deviation = 1.0
   double acceptanceRate();
 
   //Protected members can be accessed by child classes but not users
