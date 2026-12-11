@@ -45,4 +45,11 @@ For each function, `analyse()`:
 
 ### Identifying the distributions
 
-MysteryData04041: Normal Distribution, ($\mu$ = 2, $\sigma$ = 1)
+- MysteryData04041: Normal Distribution, ($\mu$ = 2, $\sigma$ = 1) 
+- MysteryData16016: Cauchy Lorentz, ($x_0$ = 3, $\gamma$ = 0.5)
+- MysteryData14353: Cauchy Lorentz, ($x_0$ = 1, $\gamma$ = 2)
+- MysteryData02400: Normal Distribution, ($\mu$ = 0, $\sigma$ = 3) 
+- MysteryData01212: Normal Distribution, ($\mu$ = -1, $\sigma$ = 2) 
+- MysteryData12242: Cauchy Lorentz, ($x_0$ = -1, $\gamma$ = 1.5)
+- MysteryData23201: Crystal Ball, ($\bar{x}$ = 1, $\sigma$ = 2, $n$ = 2.1, $\alpha$ = 0.5)
+- MysteryData24212: Crystal Ball, ($\bar{x}$ = 2, $\sigma$ = 2, $n$ = 2, $\alpha$ = 0.5)
