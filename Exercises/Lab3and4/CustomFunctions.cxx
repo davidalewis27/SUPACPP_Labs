@@ -49,6 +49,35 @@ bool read_data_from_file(const std::string& file, std::vector<double>& data)
     return true;
 }
 
+
+void get_user_choice(int& user_choice) {
+
+    std::string user_input;
+    std::cout << "\n" << std::endl;
+    std::cout << "Which task function would like to sample?" << std::endl;
+    std::cout << "0 - Exit program" << std::endl;
+    std::cout << "1 - Inverse" << std::endl;
+    std::cout << "2 - Normal" << std::endl;
+    std::cout << "3 - Crystal Ball" << std::endl;
+    std::cout << "4 - Cauchy-Lorentz" << std::endl;
+
+    
+    // Keep asking until a valid integer is entered
+    while (!(std::cin >> user_choice)) {
+        if (std::cin.eof()) {
+            std::cout << "End of input, exiting." << std::endl;
+            user_choice = 0;
+            return;   
+        }
+        else {
+            std::cout << "Invalid integer choice, please try again" << std::endl;
+            std::cin.clear();                   // reset the fail state
+            std::string discard;
+            std::getline(std::cin, discard);    // throw away the rest of the bad line
+        }   
+    }
+  }
+
 void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_bins, double width, int n_sample, int n_burn) {
   func.integral(n_div);
   func.printInfo();

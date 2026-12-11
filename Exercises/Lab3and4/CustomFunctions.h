@@ -15,6 +15,7 @@
 
 bool read_data_from_file(const std::string& data_file, std::vector<double>& data);
 
+void get_user_choice(int& user_choice);
 
 // Generic function to run the analysis with different functions
 void analyse(FiniteFunction& func, std::vector<double>& data, int n_div = 10000, int n_bins = 50, double width = 2.5, 

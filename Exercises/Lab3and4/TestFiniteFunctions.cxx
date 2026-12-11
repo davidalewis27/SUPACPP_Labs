@@ -31,44 +31,79 @@ int main(int argc, char* argv[])
     const int NSAMPLE = 2500;
     const int NBURN = 250;
     const double SAMPLEW = 2.5;
+    bool running = true;
+    int user_choice;
     
     read_data_from_file(data_file, data);
 
-    // Candidate distributions
-    FiniteFunction invx(RANGE_MIN, RANGE_MAX, "invx");
-    NormalDistribution normal(RANGE_MIN, RANGE_MAX, "normal", 2.0, 1.0);  // mu, sigma
-    CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, "cauchy-lorentz", 2.0, 1.0);  // x0, gamma
-    CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, "crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
-
-    analyse(invx, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
-    analyse(normal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
-    analyse(cauchy, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
-    analyse(crystal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
-
-    // std::vector<double> samples = normal.metropolis_sample(NSAMPLE, 1.0);
-    // write_data(samples, std::cout, 10);   // prints the first 10 sampled points for checking
-    // normal.plotData(samples, NBINS, false);
-
     // Loop over normal dist widths
-    std::vector<double> widths = {0.05, 0.5, 1.0, 2.5, 10.0, 50.0};
-    std::cout << "width  acceptance  sample_mean  sample_std" << std::endl;
-    for (double w : widths) {
-        NormalDistribution norm(RANGE_MIN, RANGE_MAX, "normal-width-"+width_label(w), 2.0, 1.0);
-        norm.integral(NDIV);
-        norm.plotFunction();
-        norm.plotData(data, NBINS);
+    // for testing with MysteryData04041 specifically
+    while (running) {
+        get_user_choice(user_choice);
+        switch (user_choice) {
+            
+            case 0: {
+                std::cout << "Exiting." << std::endl;
+                running = false;
+            break;
+    
+            }
+            case 1: {
+                FiniteFunction invx(RANGE_MIN, RANGE_MAX, data_arg+"-invx");
+                analyse(invx, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                break;
+            }
+            case 2: {
+                NormalDistribution normal(RANGE_MIN, RANGE_MAX, data_arg+"-normal", 2.0, 1.0);  // mu, sigma
+                analyse(normal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                break;
+            }
+            case 3: {
+                CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, data_arg+"-cauchy-lorentz", 2.0, 1.0);  // x0, gamma
+                analyse(cauchy, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                break;
+            }
+            case 4: {
+                CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, data_arg+"-crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
+                analyse(crystal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                break;
+            }
+            case 5: {
+                // Candidate distributions
+                FiniteFunction invx(RANGE_MIN, RANGE_MAX, data_arg+"-invx");
+                NormalDistribution normal(RANGE_MIN, RANGE_MAX, data_arg+"-normal", 2.0, 1.0);  // mu, sigma
+                CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, data_arg+"-cauchy-lorentz", 2.0, 1.0);  // x0, gamma
+                CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, data_arg+"-crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
 
-        std::vector<double> samples = norm.metropolis_sample(NSAMPLE, w, NBURN);
-        norm.plotData(samples, NBINS, false);
+                analyse(invx, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                analyse(normal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                analyse(cauchy, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                analyse(crystal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
 
-        double mean = 0, var = 0;
-        for (double s : samples) mean += s;
-        mean /= samples.size();
-        for (double s : samples) var += (s - mean) * (s - mean);
-        double sd = std::sqrt(var / samples.size());
+                std::vector<double> widths = {0.05, 0.5, 1.0, 2.5, 10.0, 50.0};
+                std::cout << "width  acceptance  sample_mean  sample_std" << std::endl;
+                for (double w : widths) {
+                    NormalDistribution norm(RANGE_MIN, RANGE_MAX, "normal-width-"+width_label(w), 2.0, 1.0);
+                    norm.integral(NDIV);
+                    norm.plotFunction();
+                    norm.plotData(data, NBINS);
 
-        std::cout << w << "  " << norm.acceptanceRate() << "  " << mean << "  " << sd << std::endl;
+                    std::vector<double> samples = norm.metropolis_sample(NSAMPLE, w, NBURN);
+                    norm.plotData(samples, NBINS, false);
+
+                    double mean = 0, var = 0;
+                    for (double s : samples) mean += s;
+                    mean /= samples.size();
+                    for (double s : samples) var += (s - mean) * (s - mean);
+                    double sd = std::sqrt(var / samples.size());
+
+                    std::cout << w << "  " << norm.acceptanceRate() << "  " << mean << "  " << sd << std::endl;
+                }
+                break;
+            }
+        }
     }
+
 
     return 0;
 };
