@@ -32,3 +32,17 @@ make                                         # compile
 | 3 | Cauchy-Lorentz distribution  (will ask for $x_0$, $\gamma$) |
 | 4 | Crystal Ball distribution  (will ask for $\bar{x}$, $\sigma$, $n$, $\alpha$) |
 | 5 | Run all four functions with default parameters, plus the Metropolis proposal-width study |
+
+At each parameter prompt, press Enter to accept the default. Invalid parameters are rejected with an error message.
+
+For each function, `analyse()`:
+1. calculates the integral over [−10, 10] using 10000 divisions
+2. prints the range, parameters, and integral
+3. draws 2500 Metropolis samples (proposal width 2.5, after 250 burn-in steps) and prints the acceptance rate
+4. plots the normalised function, the mystery data and the sampled data
+
+## Results
+
+### Identifying the distributions
+
+MysteryData04041: Normal Distribution, ($\mu$ = 2, $\sigma$ = 1)
