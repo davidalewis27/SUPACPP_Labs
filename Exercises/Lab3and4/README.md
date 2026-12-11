@@ -53,3 +53,22 @@ For each function, `analyse()`:
 - MysteryData12242: Cauchy Lorentz, ($x_0$ = -1, $\gamma$ = 1.5)
 - MysteryData23201: Crystal Ball, ($\bar{x}$ = 1, $\sigma$ = 2, $n$ = 2.1, $\alpha$ = 0.5)
 - MysteryData24212: Crystal Ball, ($\bar{x}$ = 2, $\sigma$ = 2, $n$ = 2, $\alpha$ = 0.5)
+
+
+### Metropolis sampling: choice of proposal width
+Option 5 samples the Normal(2, 1) with a range of proposal widths. Each run uses 2500 samples after 250 burn-in steps. Values vary slightly between runs because the random seed is not fixed.
+
+| Width | Acceptance rate | Sample mean | Sample SD |
+|---|---|---|---|
+| 0.05 | 0.9772 | 2.95775 | 1.07729 |
+| 0.5 | 0.8276 | 2.25244 | 1.02894 |
+| 1 | 0.7088 | 2.04398 | 0.967006 |
+| **2.5** | **0.4376** | **1.96257** | **0.991002** |
+| 10 | 0.124 | 2.05051 | 1.02438 |
+| 50 | 0.03 | 2.17042 | 1.13332 |
+
+Algorithm works well whent the proposal width is sensible.
+- Too small (e.g 0.05): almost all steps accepted, chain is slow
+- Too large (e.g 50): very few steps accepted 
+
+Plots normal-width-*.png show different widths.
