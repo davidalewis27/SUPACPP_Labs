@@ -67,7 +67,7 @@ Option 5 samples the Normal(2, 1) with a range of proposal widths. Each run uses
 | 10 | 0.124 | 2.05051 | 1.02438 |
 | 50 | 0.03 | 2.17042 | 1.13332 |
 
-Algorithm works well whent the proposal width is sensible.
+Algorithm works well when the proposal width is sensible.
 - Too small (e.g 0.05): almost all steps accepted, chain is slow
 - Too large (e.g 50): very few steps accepted 
 

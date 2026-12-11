@@ -2,7 +2,7 @@
 // As part of the SUPACPP Course 2026
 // Assignment #2
 // Author: David Lewis
-// Date (last modified): 07/12/2026
+// Date (last modified): 11/12/2026
 
 #include <iostream>  // I/O
 #include <vector>    // Vectors
@@ -117,7 +117,7 @@ double get_param(const std::string& name, double default_val) {
 NormalDistribution::NormalDistribution(double range_min, double range_max, std::string outfile, double mu, double sigma)
   : FiniteFunction(range_min, range_max, outfile) {
   if (!(sigma > 0.0)) {
-      throw std::invalid_argument("CrystalBall: sigma must be > 0 (got " + std::to_string(sigma) + ")");
+      throw std::invalid_argument("Normal: sigma must be > 0 (got " + std::to_string(sigma) + ")");
   }
   m_mu = mu;
   m_sigma = sigma;

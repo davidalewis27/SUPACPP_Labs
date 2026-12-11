@@ -3,7 +3,7 @@
 // Assignment #2
 // Author: David Lewis
 // Date (created): 05/12/2026
-// Date (last modified): 07/12/2026
+// Date (last modified): 11/12/2026
 
 #include <iostream>  // I/O
 #include <vector>    // Vectors
@@ -90,7 +90,7 @@ int main(int argc, char* argv[])
                 // Candidate distributions
                 FiniteFunction invx(RANGE_MIN, RANGE_MAX, data_name+"-invx");
                 NormalDistribution normal(RANGE_MIN, RANGE_MAX, data_name+"-normal", 2.0, 1.0);  // mu, sigma
-                CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, dadata_nameta_arg+"-cauchy-lorentz", 2.0, 1.0);  // x0, gamma
+                CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, data_name+"-cauchy-lorentz", 2.0, 1.0);  // x0, gamma
                 CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, data_name+"-crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
 
                 analyse(invx, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
