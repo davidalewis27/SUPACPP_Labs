@@ -63,6 +63,7 @@ void get_user_choice(int& user_choice) {
     std::cout << "2 - Normal" << std::endl;
     std::cout << "3 - Cauchy-Lorentz" << std::endl;
     std::cout << "4 - Crystal Ball" << std::endl;
+    std::cout << "5 - Normal(2,1) testing" << std::endl;
 
     // Keep asking until a valid integer is entered
     while (!(std::cin >> user_choice)) {
