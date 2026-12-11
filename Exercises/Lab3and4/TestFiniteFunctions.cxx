@@ -58,8 +58,12 @@ int main(int argc, char* argv[])
             case 2: {
                 double mu = get_param("mu", 2.0);
                 double sigma = get_param("sigma", 1.0);
-                NormalDistribution normal(RANGE_MIN, RANGE_MAX, data_name+"-normal", mu, sigma);  // mu, sigma
-                analyse(normal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                try {
+                    NormalDistribution normal(RANGE_MIN, RANGE_MAX, data_name+"-normal", mu, sigma);  // mu, sigma
+                    analyse(normal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                } catch (const std::invalid_argument& e) {
+                    std::cout << e.what() << std::endl;
+                }
                 break;
             }
             case 3: {

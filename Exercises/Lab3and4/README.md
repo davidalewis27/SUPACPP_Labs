@@ -68,7 +68,9 @@ Option 5 samples the Normal(2, 1) with a range of proposal widths. Each run uses
 | 50 | 0.03 | 2.17042 | 1.13332 |
 
 Algorithm works well when the proposal width is sensible.
-- Too small (e.g 0.05): almost all steps accepted, chain is slow
-- Too large (e.g 50): very few steps accepted 
+- Too small (e.g 0.05): almost all steps accepted, chain is slow, sample mean not close to actual
+- Too large (e.g 50): very few steps accepted, standard deviation larger than the actual 
 
-Plots normal-width-*.png show different widths.
+A burn-in step was added to remove the effect of a poor starting point within the finite range [-10,10].
+
+Plots MysteryData04041-normal-width-*.png show different widths.
