@@ -12,6 +12,8 @@
 #include <random>
 #include <stdexcept>  // std::invalid_argument
 #include <limits>
+#include <sstream>
+#include <algorithm>
 
 #include "CustomFunctions.h"
 #include "FiniteFunctions.h"
@@ -113,6 +115,9 @@ double get_param(const std::string& name, double default_val) {
 // Define Class, inheriting from FiniteFunction
 NormalDistribution::NormalDistribution(double range_min, double range_max, std::string outfile, double mu, double sigma)
   : FiniteFunction(range_min, range_max, outfile) {
+  if (!(sigma > 0.0)) {
+      throw std::invalid_argument("CrystalBall: sigma must be > 0 (got " + std::to_string(sigma) + ")");
+  }
   m_mu = mu;
   m_sigma = sigma;
 }
