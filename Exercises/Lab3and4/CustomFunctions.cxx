@@ -49,7 +49,7 @@ bool read_data_from_file(const std::string& file, std::vector<double>& data)
     return true;
 }
 
-void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_bins, int n_sample, int n_burn) {
+void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_bins, double width, int n_sample, int n_burn) {
   func.integral(n_div);
   func.printInfo();
   func.plotFunction();
@@ -58,7 +58,7 @@ void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_b
 
   std::cout << "Performing Metropolis sampling" << std::endl;
   std::cout << "Burning " << n_burn << " steps then sampling " << n_sample <<  " steps" << std::endl;
-  std::vector<double> samples = func.metropolis_sample(n_sample, 1.0, n_burn);
+  std::vector<double> samples = func.metropolis_sample(n_sample, width, n_burn);
   // write_data(samples, std::cout, 10);      // print first 10
   func.plotData(samples, n_bins, false);   // add sampled data to the plot
   std::cout << "Acceptance rate: " << func.acceptanceRate() << std::endl;

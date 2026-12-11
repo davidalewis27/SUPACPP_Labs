@@ -30,6 +30,7 @@ int main(int argc, char* argv[])
     const int NBINS = 50;
     const int NSAMPLE = 2500;
     const int NBURN = 250;
+    const double SAMPLEW = 2.5;
     
     read_data_from_file(data_file, data);
 
@@ -39,10 +40,10 @@ int main(int argc, char* argv[])
     CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, "cauchy-lorentz", 2.0, 1.0);  // x0, gamma
     CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, "crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
 
-    analyse(invx, data, NDIV, NBINS);
-    analyse(normal, data, NDIV, NBINS);
-    analyse(cauchy, data, NDIV, NBINS);
-    analyse(crystal, data, NDIV, NBINS);
+    analyse(invx, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+    analyse(normal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+    analyse(cauchy, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+    analyse(crystal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
 
     // std::vector<double> samples = normal.metropolis_sample(NSAMPLE, 1.0);
     // write_data(samples, std::cout, 10);   // prints the first 10 sampled points for checking
@@ -52,7 +53,7 @@ int main(int argc, char* argv[])
     std::vector<double> widths = {0.05, 0.5, 1.0, 2.5, 10.0, 50.0};
     std::cout << "width  acceptance  sample_mean  sample_std" << std::endl;
     for (double w : widths) {
-        NormalDistribution norm(RANGE_MIN, RANGE_MAX, "normal-width-"+width_label(w) , 2.0, 1.0);
+        NormalDistribution norm(RANGE_MIN, RANGE_MAX, "normal-width-"+width_label(w), 2.0, 1.0);
         norm.integral(NDIV);
         norm.plotFunction();
         norm.plotData(data, NBINS);
