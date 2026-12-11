@@ -54,18 +54,34 @@ int main(int argc, char* argv[])
                 break;
             }
             case 2: {
-                NormalDistribution normal(RANGE_MIN, RANGE_MAX, data_arg+"-normal", 2.0, 1.0);  // mu, sigma
+                double mu = get_param("mu", 2.0);
+                double sigma = get_param("gamma", 1.0);
+                NormalDistribution normal(RANGE_MIN, RANGE_MAX, data_arg+"-normal", mu, sigma);  // mu, sigma
                 analyse(normal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
                 break;
             }
             case 3: {
-                CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, data_arg+"-cauchy-lorentz", 2.0, 1.0);  // x0, gamma
-                analyse(cauchy, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                double x0 = get_param("x0", 2.0);
+                double gamma = get_param("gamma", 1.0);
+                try {
+                    CauchyLorentzDistribution cauchy(RANGE_MIN, RANGE_MAX, data_arg+"-cauchy-lorentz", x0, gamma);  // x0, gamma
+                    analyse(cauchy, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                } catch (const std::invalid_argument& e) {
+                    std::cout << e.what() << std::endl;
+                }
                 break;
             }
             case 4: {
-                CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, data_arg+"-crystal-ball", 2.0, 1.0, 3.0, 1.5); // xbar, sigma, n, alpha
-                analyse(crystal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                double xbar = get_param("xbar", 2.0);
+                double sigma = get_param("sigma", 1.0);
+                double n  = get_param("n", 3.0);
+                double alpha = get_param("alpha", 1.5);
+                try {
+                    CrystalBallDistribution crystal(RANGE_MIN, RANGE_MAX, data_arg+"-crystal-ball", xbar, sigma, n, alpha); // xbar, sigma, n, alpha
+                    analyse(crystal, data, NDIV, NBINS, SAMPLEW, NSAMPLE, NBURN);
+                } catch (const std::invalid_argument& e) {
+                    std::cout << e.what() << std::endl;
+                }
                 break;
             }
             case 5: {
@@ -83,7 +99,7 @@ int main(int argc, char* argv[])
                 std::vector<double> widths = {0.05, 0.5, 1.0, 2.5, 10.0, 50.0};
                 std::cout << "width  acceptance  sample_mean  sample_std" << std::endl;
                 for (double w : widths) {
-                    NormalDistribution norm(RANGE_MIN, RANGE_MAX, "normal-width-"+width_label(w), 2.0, 1.0);
+                    NormalDistribution norm(RANGE_MIN, RANGE_MAX, data_arg+"-normal-width-"+width_label(w), 2.0, 1.0);
                     norm.integral(NDIV);
                     norm.plotFunction();
                     norm.plotData(data, NBINS);

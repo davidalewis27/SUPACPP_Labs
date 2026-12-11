@@ -11,6 +11,7 @@
 #include <cmath>
 #include <random>
 #include <stdexcept>  // std::invalid_argument
+#include <limits>
 
 #include "CustomFunctions.h"
 #include "FiniteFunctions.h"
@@ -58,10 +59,9 @@ void get_user_choice(int& user_choice) {
     std::cout << "0 - Exit program" << std::endl;
     std::cout << "1 - Inverse" << std::endl;
     std::cout << "2 - Normal" << std::endl;
-    std::cout << "3 - Crystal Ball" << std::endl;
-    std::cout << "4 - Cauchy-Lorentz" << std::endl;
+    std::cout << "3 - Cauchy-Lorentz" << std::endl;
+    std::cout << "4 - Crystal Ball" << std::endl;
 
-    
     // Keep asking until a valid integer is entered
     while (!(std::cin >> user_choice)) {
         if (std::cin.eof()) {
@@ -76,6 +76,7 @@ void get_user_choice(int& user_choice) {
             std::getline(std::cin, discard);    // throw away the rest of the bad line
         }   
     }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
   }
 
 void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_bins, double width, int n_sample, int n_burn) {
@@ -93,7 +94,21 @@ void analyse(FiniteFunction& func, std::vector<double>& data, int n_div, int n_b
   std::cout << "Acceptance rate: " << func.acceptanceRate() << std::endl;
 }
 
-             
+double get_param(const std::string& name, double default_val) {
+    std::string line;
+    while (true) {
+        std::cout << name << " [default " << default_val << "]: ";
+        if (!std::getline(std::cin, line) || line.empty()) return default_val;
+        try {
+            size_t pos;
+            double v = std::stod(line, &pos);
+            if (line.find_first_not_of(" \t", pos) == std::string::npos) return v;
+        } catch (const std::exception&) {}
+        std::cout << "Not a valid number, try again." << std::endl;
+    }
+}    
+
+
 // NormalDistriubtion
 // Define Class, inheriting from FiniteFunction
 NormalDistribution::NormalDistribution(double range_min, double range_max, std::string outfile, double mu, double sigma)

@@ -21,6 +21,7 @@ void get_user_choice(int& user_choice);
 void analyse(FiniteFunction& func, std::vector<double>& data, int n_div = 10000, int n_bins = 50, double width = 2.5, 
              int n_sample = 1000, int n_burn = 100);
 
+double get_param(const std::string& name, double default_val);
 
 // Class for a normal distribution
 class NormalDistribution : public FiniteFunction {
